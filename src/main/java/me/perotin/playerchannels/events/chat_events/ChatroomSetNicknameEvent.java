@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.inventory.paging_objects.ChatroomNicknameManagerPager;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import org.bukkit.entity.Player;
 
@@ -13,11 +12,11 @@ import java.util.*;
 public class ChatroomSetNicknameEvent {
 
     private PlayerChannels plugin;
-    private ChannelFile messages;
+    private final ChannelFile messages;
 
     public ChatroomSetNicknameEvent(PlayerChannels plugin) {
         this.plugin = plugin;
-        this.messages = new ChannelFile(FileType.MESSAGES);
+        this.messages = plugin.getMessages();
     }
 
     /**

@@ -3,7 +3,6 @@ package me.perotin.playerchannels.utils;
 import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.inventory.paging_objects.MainMenuPaging;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -33,7 +32,7 @@ public class TutorialHelper {
      */
     public Consumer<InventoryClickEvent> clickOnHelp() {
         return event -> {
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+            ChannelFile messages = instance.getMessages();
             Player clicker = (Player) event.getWhoClicked();
             clicker.closeInventory();
             clicker.updateInventory();

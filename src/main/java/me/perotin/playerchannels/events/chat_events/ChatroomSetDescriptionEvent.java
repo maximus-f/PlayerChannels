@@ -3,7 +3,6 @@ package me.perotin.playerchannels.events.chat_events;
 import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.inventory.paging_objects.ChatroomPager;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.ChatColor;
@@ -15,11 +14,11 @@ import java.util.Map;
 public class ChatroomSetDescriptionEvent {
 
     private PlayerChannels plugin;
-    private ChannelFile messages;
+    private final ChannelFile messages;
     public static Map<Player, Chatroom> setDescription = new HashMap<>();
     public ChatroomSetDescriptionEvent(PlayerChannels plugin) {
         this.plugin = plugin;
-        this.messages = new ChannelFile(FileType.MESSAGES);
+        this.messages = plugin.getMessages();
     }
 
     public void processInput(Player chatter, String newDescription) {
