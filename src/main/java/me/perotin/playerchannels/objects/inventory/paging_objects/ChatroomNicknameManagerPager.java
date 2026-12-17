@@ -6,8 +6,6 @@ import me.perotin.playerchannels.events.chat_events.ChatroomSetNicknameEvent;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
@@ -27,12 +25,10 @@ public class ChatroomNicknameManagerPager extends PagingMenu {
 
     private Chatroom chatroom;
 
-    private ChannelFile messages;
     public ChatroomNicknameManagerPager(Chatroom chatroom, Player viewer){
         super(ChannelUtils.getMessageString("chatroom-nickname-menu-title")
                 .replace("$chatroom$", chatroom.getName()), 6, viewer, new ChatroomPager(chatroom, viewer).getMenu());
         this.chatroom = chatroom;
-        this.messages = new ChannelFile(FileType.MESSAGES);
         PlayerChannels.getInstance().getHelper().setSideDecorationSlots(getMenu());
         PlayerChannels.getInstance().getHelper().setSideDecorationSlots(getMenu());
         // potentially change this to be all black deco items except for the middle which will be the chatroom itemstack

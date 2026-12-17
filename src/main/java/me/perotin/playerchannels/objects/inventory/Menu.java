@@ -3,7 +3,6 @@ package me.perotin.playerchannels.objects.inventory;
 import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import com.github.stefvanschie.inventoryframework.pane.StaticPane;
 import me.perotin.playerchannels.PlayerChannels;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import org.bukkit.entity.HumanEntity;
 
@@ -16,10 +15,11 @@ public class Menu {
     private ChestGui menu;
 
     private StaticPane navBar;
-    private ChannelFile messages;
+    protected final ChannelFile messages;
+
     public Menu(ChestGui menu) {
         this.menu = menu;
-        this.messages = new ChannelFile(FileType.MESSAGES);
+        this.messages = PlayerChannels.getInstance().getMessages();
 
     }
 

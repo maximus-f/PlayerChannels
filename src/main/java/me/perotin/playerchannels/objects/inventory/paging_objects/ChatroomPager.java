@@ -15,8 +15,6 @@ import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.inventory.static_inventories.ChatroomModeratorMenu;
 import me.perotin.playerchannels.objects.inventory.static_inventories.PlayerProfileMenu;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChatRoleComparator;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import me.perotin.playerchannels.utils.ChannelUtils;
@@ -51,14 +49,12 @@ public class ChatroomPager extends PagingMenu {
 
     private Chatroom chatroom; /** Chatroom to show the paging for **/
 
-    private ChannelFile messages;
     private StaticPane chatroomBar; /** Items that appear directly beneath nav bar**/
     private final StaticPane bottomRow; /** Items that appear in the bottom row, for viewing ban menu etc. **/
 
     public ChatroomPager(Chatroom chatroom, Player viewer){
         super(ChannelUtils.getMessageString(("chatroom-menu-title")).replace("$chatroom$", chatroom.getName()), 6, viewer, new MainMenuPaging(viewer, PlayerChannels.getInstance()).getMenu());
         this.chatroom = chatroom;
-         this.messages = new ChannelFile(FileType.MESSAGES);
          this.chatroomBar = new StaticPane(5, 1);
          chatroomBar.setPriority(Pane.Priority.HIGH);
         this.bottomRow = new StaticPane(4, 1);

@@ -8,8 +8,6 @@ import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -30,7 +28,7 @@ public class ChatroomInvitationListPager extends PagingMenu {
     private PlayerChannelUser player; // player viewing their own invites
     private InventoryHelper helper;
     public ChatroomInvitationListPager(PlayerChannelUser player, Player viewer, Gui backMenu) {
-        super(new ChannelFile(FileType.MESSAGES).getString("invitations-menu-title"), 6, viewer, backMenu);
+        super(ChannelUtils.getMessageString("invitations-menu-title"), 6, viewer, backMenu);
         this.player = player;
         this.helper = PlayerChannels.getInstance().getHelper();
         this.helper.setNavigationBar(getMenu(), viewer);

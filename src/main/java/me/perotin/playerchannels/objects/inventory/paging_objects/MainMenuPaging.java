@@ -9,8 +9,6 @@ import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.inventory.actions.ChatroomItemStackAction;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -28,13 +26,11 @@ import java.util.stream.Collectors;
 public class MainMenuPaging extends PagingMenu {
 
 
-    private ChannelFile messages;
     private PlayerChannels plugin;
 
     private final StaticPane bottomRow; // Bottom row to contain button to view all players, join a random chatroom, leave all current chatrooms etc.
     public MainMenuPaging(Player viewer, PlayerChannels plugin){
         super(ChannelUtils.getMessageString("main-menu-title"), 6, viewer, null);
-        this.messages = new ChannelFile(FileType.MESSAGES);
         this.plugin = plugin;
         this.bottomRow = new StaticPane(3, 1);
         this.bottomRow.setPriority(Pane.Priority.HIGHEST);
