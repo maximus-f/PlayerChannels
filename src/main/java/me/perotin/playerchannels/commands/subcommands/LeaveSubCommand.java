@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -31,7 +30,7 @@ public class LeaveSubCommand extends SubCommand {
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
 
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
 
         if (user.getChatrooms().isEmpty()) {
             // Send message that they are not in any channels

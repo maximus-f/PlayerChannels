@@ -2,7 +2,6 @@ package me.perotin.playerchannels.commands;
 
 import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.TutorialHelper;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -15,13 +14,11 @@ public class CancelTutorialCommand extends Command {
 
 
 
-    private PlayerChannels plugin;
-    private ChannelFile messages;
+    private final ChannelFile messages;
 
     public CancelTutorialCommand(@NotNull String name, @NotNull List<String> aliases, PlayerChannels plugin) {
         super(name, "Cancel the tutorial", "/" + name, aliases);
-        this.plugin = plugin;
-        this.messages = new ChannelFile(FileType.MESSAGES);
+        this.messages = plugin.getMessages();
     }
 
     @Override

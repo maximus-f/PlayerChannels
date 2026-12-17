@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
@@ -26,7 +25,7 @@ public class ListSubCommand extends SubCommand{
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
         // For loop through channels and send name and status
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
 
         List<Chatroom> channels = PlayerChannels.getInstance().getChatrooms();
 

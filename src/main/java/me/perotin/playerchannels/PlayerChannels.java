@@ -63,6 +63,7 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
     public static String QUICK_CHAT_PREFIX;
     private InventoryHelper helper;
     private ChannelFile menus;
+    private ChannelFile messages;
 
     private Set<UUID> disableGlobalChat;
 
@@ -87,6 +88,7 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
         saveDefaultConfig();
         ChannelFile.loadFiles();
         menus = new ChannelFile(FileType.MENUS);
+        messages = new ChannelFile(FileType.MESSAGES);
         ToastAPI.initialize(this);
 
         this.chatrooms = new ArrayList<>();
@@ -232,6 +234,10 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
         return instance;
     }
 
+
+    public ChannelFile getMessages() {
+        return messages;
+    }
 
     public ChannelFile getMenus() {
         return menus;
@@ -379,16 +385,23 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
 
     public boolean reloadSettings() {
         reloadConfig();
+        boolean menusLoaded = reloadSettingsFile(menus);
+        boolean messagesLoaded = reloadSettingsFile(messages);
+        if (menusLoaded) {
+            // The helper builds its side decorations when it is created.
+            helper = new InventoryHelper();
+        }
+        return menusLoaded && messagesLoaded;
+    }
+
+    private boolean reloadSettingsFile(ChannelFile file) {
         try {
-            menus.reloadFile();
+            file.reloadFile();
+            return true;
         } catch (IOException | InvalidConfigurationException e) {
-            getLogger().severe("Keeping the previous menus.yml. " + e.getMessage());
+            getLogger().severe("Keeping the previous " + file.getFile().getName() + ". " + e.getMessage());
             return false;
         }
-
-        // The helper builds its side decorations when it is created.
-        helper = new InventoryHelper();
-        return true;
     }
 
     // Set up MySQL configuration if Bungeecord is true and test connection

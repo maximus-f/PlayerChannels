@@ -6,7 +6,6 @@ import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.PreChatroom;
 import me.perotin.playerchannels.objects.inventory.actions.CreateChatroomAction;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.PermissionsHandler;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -20,8 +19,8 @@ public class CreateChannelSubCommand extends SubCommand {
 
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
         PlayerChannels plugin = PlayerChannels.getInstance();
+        ChannelFile messages = plugin.getMessages();
         if (PlayerChannels.getInstance().isCreatePermission()) {
              if (!player.hasPermission("playerchannels.create")) {
                 messages.sendConfigMsg(player, "no-permission");
