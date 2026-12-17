@@ -140,11 +140,11 @@ public class Chatroom {
     }
 
     /**
-     * Called only once to generate the itemstack to represent the chatroom in player-profiles and the main menu
+     * Build the room item for player profiles and the main menu.
      * @return Itemstack representation of the chatroom
      */
     private ItemStack generateItem(){
-        ChannelFile messages = new ChannelFile(FileType.MENUS);
+        ChannelFile menus = PlayerChannels.getInstance().getMenus();
         ChannelFile msgs = new ChannelFile(MESSAGES);
 
         ItemStack item;
@@ -182,11 +182,12 @@ public class Chatroom {
         }
         ItemMeta itemMeta = item.getItemMeta();
         if (!isServerOwned()) {
-            String displayName = isGlobal() ? messages.getString("global-chatroom.name") : messages.getString("chatroom-items.name");
-            String description = isGlobal() ? messages.getString("global-chatroom.description") : messages.getString("chatroom-items.description");
-            String status = isGlobal() ? messages.getString("global-chatroom.status") : messages.getString("chatroom-items.status");
-            String owner = isGlobal() ? messages.getString("global-chatroom.owner") : messages.getString("chatroom-items.owner");
-            String members = isGlobal() ? messages.getString("global-chatroom.members") : messages.getString("chatroom-items.members");
+            String section = isGlobal() ? "global-chatroom." : "chatroom-items.";
+            String displayName = menus.getString(section + "name");
+            String description = menus.getString(section + "description");
+            String status = menus.getString(section + "status");
+            String owner = menus.getString(section + "owner");
+            String members = menus.getString(section + "members");
 
             displayName = displayName.replace("$name$", getName());
             displayName = isHidden() ?  displayName.replace("$hidden$", msgs.getString("list-message-4")) : displayName.replace("$hidden$", "");
@@ -202,19 +203,19 @@ public class Chatroom {
             lores.add(members.replace("$member_count$", getMembers().size() + ""));
             itemMeta.setLore(lores);
         } else {
-            String displayName = messages.getString("server-chatroom-items.name").replace("$name$", getName());
+            String displayName = menus.getString("server-chatroom-items.name").replace("$name$", getName());
             displayName = isHidden() ?  displayName.replace("$hidden$", msgs.getString("list-message-4")) : displayName.replace("$hidden$", "");
 
             itemMeta.setDisplayName(displayName);
 
             List<String> lores = new ArrayList<>();
             if (getDescription() != null && !getDescription().trim().isEmpty()) {
-                lores.add(messages.getString("server-chatroom-items.description").replace("$description$", getDescription()));
+                lores.add(menus.getString("server-chatroom-items.description").replace("$description$", getDescription()));
             } else {
 
             }
-                    lores.add(messages.getString("server-chatroom-items.status").replace("$status$", getStringStatus()));
-                   lores.add(messages.getString("server-chatroom-items.members").replace("$member_count$", getMembers().size() + ""));
+                    lores.add(menus.getString("server-chatroom-items.status").replace("$status$", getStringStatus()));
+                   lores.add(menus.getString("server-chatroom-items.members").replace("$member_count$", getMembers().size() + ""));
                    itemMeta.setLore(lores);
         }
         NamespacedKey chatroomName = new NamespacedKey(PlayerChannels.getInstance(), "chatroomName");  // 'plugin' is your JavaPlugin instance

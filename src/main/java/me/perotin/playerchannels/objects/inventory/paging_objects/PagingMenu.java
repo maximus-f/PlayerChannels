@@ -10,7 +10,6 @@ import com.github.stefvanschie.inventoryframework.pane.util.Slot;
 import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.inventory.Menu;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import org.bukkit.Material;
@@ -93,7 +92,7 @@ public abstract class PagingMenu extends Menu {
     }
 
     private void setPagingNavigation(ChestGui menu){
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         List<Integer> decoSlots = getAsInts(file.getConfiguration().getStringList("paging-nav-bar.deco-item.slots"));
         int nextSlot = file.getConfiguration().getInt("paging-nav-bar.next-item.slot");
         int backSlot = file.getConfiguration().getInt("paging-nav-bar.back-item.slot");
@@ -161,7 +160,7 @@ public abstract class PagingMenu extends Menu {
      * @return item used to navigate backwards in a menu
      */
     private GuiItem back_item(Gui backMenu) {
-        ChannelFile items = new ChannelFile(FileType.MENUS);
+        ChannelFile items = PlayerChannels.getInstance().getMenus();
         ItemStackUtils item = new ItemStackUtils(Material.getMaterial(items.getString("global-items.back-item.material")));
         item.setName(items.getString("global-items.back-item.display"));
 
@@ -175,7 +174,7 @@ public abstract class PagingMenu extends Menu {
      * @return item used to navigate forwards in a menu
      */
     public GuiItem next_item() {
-        ChannelFile items = new ChannelFile(FileType.MENUS);
+        ChannelFile items = PlayerChannels.getInstance().getMenus();
         ItemStackUtils item = new ItemStackUtils(Material.getMaterial(items.getString("global-items.next-item.material")));
         item.setName(items.getString("global-items.next-item.display"));
 

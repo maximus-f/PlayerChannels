@@ -3,7 +3,6 @@ package me.perotin.playerchannels.objects.inventory.static_inventories;
 import com.github.stefvanschie.inventoryframework.gui.type.ChestGui;
 import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.inventory.Menu;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import org.bukkit.entity.Player;
 
@@ -14,13 +13,11 @@ public class StaticMenu extends Menu {
 
     private Player viewer;
     private String title;
-    private ChannelFile messages;
 
     public StaticMenu(Player viewer, String title) {
         super(new ChestGui(6, title, PlayerChannels.getInstance()));
         this.viewer = viewer;
         this.title = title;
-        this.messages = new ChannelFile(FileType.MENUS);
 
     }
 
@@ -34,6 +31,6 @@ public class StaticMenu extends Menu {
     }
 
     public ChannelFile getMessages() {
-        return messages;
+        return PlayerChannels.getInstance().getMenus();
     }
 }
