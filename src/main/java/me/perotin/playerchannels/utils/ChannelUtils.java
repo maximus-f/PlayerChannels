@@ -13,7 +13,6 @@ import me.perotin.playerchannels.objects.inventory.Menu;
 import me.perotin.playerchannels.objects.inventory.paging_objects.MainMenuPaging;
 import me.perotin.playerchannels.storage.Pair;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.chat.HoverEvent;
@@ -105,7 +104,7 @@ public class ChannelUtils {
     }
 
     public static String getMessageString(String path) {
-        return new ChannelFile(FileType.MESSAGES).getString(path);
+        return PlayerChannels.getInstance().getMessages().getString(path);
     }
     /**
      * @param message of error
@@ -142,7 +141,7 @@ public class ChannelUtils {
     }
 
     public static void leaveChatroom (PlayerChannelUser user, Chatroom channel, boolean showMainMenu) {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
         if (!channel.isServerOwned() && channel.getRole(user.getUuid()) == ChatRole.OWNER && (channel.getMembers().size() > 1 || channel.isSaved())) {
             Player player = Bukkit.getPlayer(user.getUuid());
             PlayerChannels.getInstance().clearPendingChatInput(player);
@@ -167,7 +166,7 @@ public class ChannelUtils {
         }
     }
     public static void joinChatroom (PlayerChannelUser player, Chatroom chatroom){
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
         Player clicker = Bukkit.getPlayer(player.getUuid());
 
         if (chatroom.isBanned(player.getUuid())){
@@ -203,7 +202,7 @@ public class ChannelUtils {
 
 
     public static void sendClickableCommand(Player player, String message, String command) {
-        ChannelFile msgs = new ChannelFile(FileType.MESSAGES);
+        ChannelFile msgs = PlayerChannels.getInstance().getMessages();
 
         if (message != null) {
             TextComponent messageComponent = new TextComponent(ChatColor.translateAlternateColorCodes('&', message));

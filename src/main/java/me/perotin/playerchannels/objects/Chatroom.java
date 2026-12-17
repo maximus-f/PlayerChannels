@@ -22,7 +22,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static me.perotin.playerchannels.storage.files.FileType.CHATROOM;
-import static me.perotin.playerchannels.storage.files.FileType.MESSAGES;
 
 /**
  * Captures a chatroom object.
@@ -47,7 +46,7 @@ public class Chatroom {
     private List<UUID> mutedMembers;
 
     private Map<UUID, String> nickNames;
-    private ChannelFile messages;
+    private final ChannelFile messages;
 
     /** List of UUIDs for admins spying**/
     private Set<UUID> spyers;
@@ -73,7 +72,7 @@ public class Chatroom {
         this.nicknamesEnabled = true;
         this.isGlobal = isGlobal;
         this.hidden = false;
-        this.messages = new ChannelFile(MESSAGES);
+        this.messages = PlayerChannels.getInstance().getMessages();
         this.isSaved = isSaved;
         this.display = generateItem();
         this.mutedMembers = new ArrayList<>();
@@ -90,7 +89,6 @@ public class Chatroom {
      */
     public Chatroom(UUID owner, String name, String description, boolean isPublic, boolean isSaved, boolean isServerOwned, boolean isGlobal, Map<UUID, ChatRole> members, List<UUID> bannedMembers, List<UUID> mutedMembers, Map<UUID, String> nicknames, boolean nicknamesenabled ) {
         this(owner, name, description, isPublic, isSaved, isServerOwned, isGlobal);
-        this.messages = new ChannelFile(MESSAGES);
         this.members = members;
         this.bannedMembers = bannedMembers;
         this.mutedMembers = mutedMembers;
@@ -145,7 +143,6 @@ public class Chatroom {
      */
     private ItemStack generateItem(){
         ChannelFile menus = PlayerChannels.getInstance().getMenus();
-        ChannelFile msgs = new ChannelFile(MESSAGES);
 
         ItemStack item;
         if (isServerOwned()){
@@ -190,7 +187,7 @@ public class Chatroom {
             String members = menus.getString(section + "members");
 
             displayName = displayName.replace("$name$", getName());
-            displayName = isHidden() ?  displayName.replace("$hidden$", msgs.getString("list-message-4")) : displayName.replace("$hidden$", "");
+            displayName = isHidden() ?  displayName.replace("$hidden$", messages.getString("list-message-4")) : displayName.replace("$hidden$", "");
             itemMeta.setDisplayName(displayName);
 
             List<String> lores = new ArrayList<>();
@@ -204,7 +201,7 @@ public class Chatroom {
             itemMeta.setLore(lores);
         } else {
             String displayName = menus.getString("server-chatroom-items.name").replace("$name$", getName());
-            displayName = isHidden() ?  displayName.replace("$hidden$", msgs.getString("list-message-4")) : displayName.replace("$hidden$", "");
+            displayName = isHidden() ?  displayName.replace("$hidden$", messages.getString("list-message-4")) : displayName.replace("$hidden$", "");
 
             itemMeta.setDisplayName(displayName);
 
@@ -246,7 +243,6 @@ public class Chatroom {
      * @return String form of the status
      */
     private String getStringStatus(){
-        ChannelFile messages = new ChannelFile(MESSAGES);
         if(isPublic){
             return messages.getString("public");
         } else {
@@ -319,10 +315,10 @@ public class Chatroom {
         if (addedPlayerName.equalsIgnoreCase("")) {
             addedPlayerName = Bukkit.getPlayer(value.getFirst()).getName();
         }
-        String finalAddedPlayerName = addedPlayerName;
-        getOnlinePlayers().forEach(p->p.sendMessage(new ChannelFile(MESSAGES).getString("new-player-join")
-                .replace("$name$", finalAddedPlayerName)
-                .replace("$chatroom$", getName())));
+        String message = messages.getString("new-player-join")
+                .replace("$name$", addedPlayerName)
+                .replace("$chatroom$", getName());
+        getOnlinePlayers().forEach(player -> player.sendMessage(message));
     }
 
     /**
@@ -349,9 +345,10 @@ public class Chatroom {
             playerName = "";
         }
 
-        getOnlinePlayers().forEach(p->p.sendMessage(new ChannelFile(MESSAGES).getString("player-leave")
+        String message = messages.getString("player-leave")
                 .replace("$name$", playerName)
-                .replace("$chatroom$", getName())));
+                .replace("$chatroom$", getName());
+        getOnlinePlayers().forEach(player -> player.sendMessage(message));
         if (getMembers().isEmpty() && !isSaved() && !isServerOwned()){
             PlayerChannels.getInstance().getChatrooms().remove(this);
         }

@@ -112,12 +112,12 @@ public class PlayerChannelUser {
    // Helper method to inform player of which channels they are currently listening to
    private void tellListeningChannels() {
        Player player = Bukkit.getPlayer(getUuid());
-       ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+       ChannelFile messages = PlayerChannels.getInstance().getMessages();
        if (getListeningChatrooms().isEmpty()){
            player.sendMessage(messages.getString("listening-to-channels-empty"));
            return;
        }
-       player.sendMessage(new ChannelFile(FileType.MESSAGES).getString("listening-to-channel"));
+       player.sendMessage(messages.getString("listening-to-channel"));
 
        for (Chatroom chat : getListeningChatrooms()) {
            String name = chat.getName();
@@ -189,7 +189,7 @@ public class PlayerChannelUser {
         if(!chatrooms.contains(chatroom)) chatrooms.add(chatroom);
         PlayerChannels.getInstance().refreshChatRouting(this);
         Player player = Bukkit.getPlayer(getUuid());
-        ChannelFile msgs = new ChannelFile(FileType.MESSAGES);
+        ChannelFile msgs = PlayerChannels.getInstance().getMessages();
         if (player != null) {
             player.sendMessage(msgs.getString("player-join-message")
                     .replace("$chatroom$", chatroom.getName()));
@@ -212,7 +212,7 @@ public class PlayerChannelUser {
             setFocusedChatroom(null);
         }
         if (Bukkit.getPlayer(getUuid()) != null) {
-            Bukkit.getPlayer(getUuid()).sendMessage(new ChannelFile(FileType.MESSAGES).getString("player-leave-message")
+            Bukkit.getPlayer(getUuid()).sendMessage(ChannelUtils.getMessageString("player-leave-message")
                     .replace("$chatroom$", chatroom.getName()));
         }
         PlayerChannels.getInstance().refreshChatRouting(this);

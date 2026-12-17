@@ -1,7 +1,6 @@
 package me.perotin.playerchannels.objects;
 
 import me.perotin.playerchannels.PlayerChannels;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -37,7 +36,7 @@ public enum ChatRole implements ConfigurationSerializable {
     // Think this method is broken because it is on the same line as $connected$ placeholder
     public static ChatRole getRoleFrom(ItemStack item) {
         // Define a mapping from the custom role names to the enum values
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
         FileConfiguration config = PlayerChannels.getInstance().getConfig();
 
         Map<String, ChatRole> roleMap = new HashMap<>();
