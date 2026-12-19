@@ -12,7 +12,6 @@ import me.perotin.playerchannels.objects.PreChatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.inventory.Menu;
 import me.perotin.playerchannels.objects.inventory.paging_objects.MainMenuPaging;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import me.perotin.playerchannels.utils.PermissionsHandler;
@@ -44,10 +43,10 @@ public class CreateChatroomAction {
             clickEvent.setCancelled(true);
             Player clicker = (Player) clickEvent.getWhoClicked();
             PlayerChannelUser user = PlayerChannelUser.getPlayer(clicker.getUniqueId());
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+            ChannelFile messages = PlayerChannels.getInstance().getMessages();
             if (PlayerChannels.getInstance().isCreatePermission()) {
                 if (!clicker.hasPermission("playerchannels.create")){
-                    ChannelUtils.sendMenuMessage(new ChannelFile(FileType.MESSAGES).getString("no-permission"), clicker, null);
+                    ChannelUtils.sendMenuMessage(messages.getString("no-permission"), clicker, null);
                     return;
                  }
                 if (PlayerChannels.getInstance().checkForLimit() && !(clicker.hasPermission("playerchannels.create.*") || clicker.hasPermission("playerchannels.create.bypass"))) {
@@ -85,7 +84,7 @@ public class CreateChatroomAction {
         return clickEvent -> {
             clickEvent.setCancelled(true);
 
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+            ChannelFile messages = PlayerChannels.getInstance().getMessages();
             UUID playerId = clickEvent.getWhoClicked().getUniqueId();
             PlayerChannels.getInstance().clearPendingChatInput((Player) clickEvent.getWhoClicked());
             CreateChatroomInputEvent.getInstance().getSetName().add(playerId);
@@ -111,7 +110,7 @@ public class CreateChatroomAction {
             PlayerChannels.getInstance().clearPendingChatInput((Player) clickEvent.getWhoClicked());
             CreateChatroomInputEvent.getInstance().getSetDescription().add(playerId);
             PlayerChannels.getInstance().refreshChatRouting((Player) clickEvent.getWhoClicked());
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+            ChannelFile messages = PlayerChannels.getInstance().getMessages();
             clickEvent.getWhoClicked().closeInventory();
             clickEvent.getWhoClicked().sendMessage(messages.getString("set-description-message")
                     .replace("$cancel$", messages.getString("cancel")));
@@ -171,7 +170,7 @@ public class CreateChatroomAction {
                 chatroom.setSaved(!chatroom.isSaved());
                 input.showUpdatedMenu(clicker, chatroom);
             } else {
-                String message = new ChannelFile(FileType.MESSAGES).getString("no-permission");
+                String message = ChannelUtils.getMessageString("no-permission");
                 ChannelUtils.sendMenuMessage(message, clicker, null);
 
             }
@@ -192,7 +191,7 @@ public class CreateChatroomAction {
                 chatroom.setServerOwned(!chatroom.isServerOwned());
                 input.showUpdatedMenu(clicker, chatroom);
             } else {
-                String message = new ChannelFile(FileType.MESSAGES).getString("no-permission");
+                String message = ChannelUtils.getMessageString("no-permission");
                 ChannelUtils.sendMenuMessage(message, clicker, null);
 
             }
@@ -209,7 +208,7 @@ public class CreateChatroomAction {
 
             Player clicker = (Player) clickEvent.getWhoClicked();
             PlayerChannelUser playerChannelUser = PlayerChannelUser.getPlayer(clicker.getUniqueId());
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+            ChannelFile messages = PlayerChannels.getInstance().getMessages();
             CreateChatroomInputEvent input = CreateChatroomInputEvent.getInstance();
             PreChatroom chatroom = input.getInCreation().get(clicker.getUniqueId());
             /* conditions to check for:
@@ -259,8 +258,7 @@ public class CreateChatroomAction {
         Chatroom addedChatroom = PlayerChannels.getInstance().createChatroom(chatroom);
         playerChannelUser.addChatroom(addedChatroom);
         clicker.playSound(clicker.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 5, 5);
-        clicker.sendMessage(new ChannelFile(FileType.MESSAGES)
-                .getString("creation-invite-other"));
+        clicker.sendMessage(ChannelUtils.getMessageString("creation-invite-other"));
         new MainMenuPaging(clicker, PlayerChannels.getInstance()).show();
     }
 

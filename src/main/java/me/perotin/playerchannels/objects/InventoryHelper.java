@@ -15,7 +15,6 @@ import me.perotin.playerchannels.objects.inventory.paging_objects.MainMenuPaging
 import me.perotin.playerchannels.objects.inventory.static_inventories.AdminMenu;
 import me.perotin.playerchannels.objects.inventory.static_inventories.PlayerProfileMenu;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import me.perotin.playerchannels.utils.ChannelUtils;
@@ -145,7 +144,7 @@ public class InventoryHelper {
      */
     private void setCreationMenu(PreChatroom chatroom) {
         ChannelFile menus = PlayerChannels.getInstance().getMenus();
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
 
 
         this.creationMenu = new StaticPane(7, 4);

@@ -7,7 +7,6 @@ import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.PreChatroom;
 import me.perotin.playerchannels.storage.Pair;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -89,7 +88,7 @@ public class ChatroomChatEvent implements Listener {
         this.nicknameInput = nicknameInput;
         this.descriptionInput = descriptionInput;
         this.deletionInput = deletionInput;
-        this.messages = new ChannelFile(FileType.MESSAGES);
+        this.messages = plugin.getMessages();
     }
 
     /** Call on the main thread after changing a player's route or pending input. */

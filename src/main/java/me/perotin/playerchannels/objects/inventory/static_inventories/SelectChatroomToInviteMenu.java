@@ -8,8 +8,6 @@ import me.perotin.playerchannels.objects.inventory.paging_objects.PagingMenu;
 import me.perotin.playerchannels.objects.ChatRole;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
-import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -61,7 +59,6 @@ public class SelectChatroomToInviteMenu extends PagingMenu {
             event.setCancelled(true);
             // Check if already have an invite
             Player online = Bukkit.getPlayer(invited.getUuid());
-            ChannelFile messages = new ChannelFile(FileType.MESSAGES);
 
             if (!invited.hasPendingInviteFrom(chatroom)) {
                 invited.addInvite(chatroom);

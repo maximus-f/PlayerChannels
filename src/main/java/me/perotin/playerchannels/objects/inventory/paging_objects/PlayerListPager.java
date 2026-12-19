@@ -5,8 +5,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.inventory.static_inventories.PlayerProfileMenu;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
@@ -63,7 +61,6 @@ public class PlayerListPager extends PagingMenu {
     private Map<ItemStack, PlayerChannelUser> getHeads(){
         Map<ItemStack, PlayerChannelUser> heads = new HashMap<>();
         PlayerChannels plugin = PlayerChannels.getInstance();
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
         for(PlayerChannelUser playerChannelUser : plugin.getPlayers()){
            OfflinePlayer owner = Bukkit.getOfflinePlayer(playerChannelUser.getUuid());
             if(Bukkit.getPlayer(playerChannelUser.getUuid()) != null){

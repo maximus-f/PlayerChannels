@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -21,7 +20,7 @@ public class FocusChannelSubCommand extends SubCommand{
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
 
-        ChannelFile msg = new ChannelFile(FileType.MESSAGES);
+        ChannelFile msg = PlayerChannels.getInstance().getMessages();
             Chatroom chatroom = PlayerChannels.getInstance().getChatroom(args[0]);
             // set focused chat here
             if (user.getFocusedChatroom() == null || (chatroom != null &&

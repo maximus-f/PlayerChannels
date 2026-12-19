@@ -14,8 +14,6 @@ import me.perotin.playerchannels.objects.inventory.actions.ChatroomItemStackActi
 import me.perotin.playerchannels.objects.inventory.actions.PlayerProfileAction;
 import me.perotin.playerchannels.objects.inventory.paging_objects.PagingMenu;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.FileType;
-import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ItemStackUtils;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
@@ -97,7 +95,6 @@ public class PlayerProfileMenu extends PagingMenu {
     }
 
     private void setPlayerControlPane(){
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
         Pair<ItemStack, Integer> status = InventoryHelper.getItem("player-profile-menu.player-controls.player-status", null);
         Pair<ItemStack, Integer> toggleInvites = InventoryHelper.getItem("player-profile-menu.player-controls.toggle-invite-status", null);
         Pair<ItemStack, Integer> invites = InventoryHelper.getItem("player-profile-menu.player-controls.invite-player", null);

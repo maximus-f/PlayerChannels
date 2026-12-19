@@ -7,7 +7,6 @@ import me.perotin.playerchannels.objects.ChatRole;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -43,7 +42,7 @@ public class InviteSubCommand extends SubCommand {
      */
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = PlayerChannels.getInstance().getMessages();
 
         if (args.length < 2) {
             // Not enough arguments

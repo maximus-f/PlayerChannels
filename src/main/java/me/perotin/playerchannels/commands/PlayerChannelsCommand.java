@@ -9,7 +9,6 @@ import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.PreChatroom;
 import me.perotin.playerchannels.objects.inventory.paging_objects.MainMenuPaging;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.ComponentBuilder;
@@ -42,12 +41,12 @@ public class PlayerChannelsCommand implements CommandExecutor {
 
 
     private PlayerChannels plugin;
-    private ChannelFile messages;
+    private final ChannelFile messages;
 
 
    public PlayerChannelsCommand( PlayerChannels plugin){
        this.plugin = plugin;
-       this.messages = new ChannelFile(FileType.MESSAGES);
+       this.messages = plugin.getMessages();
     }
 
 
@@ -56,10 +55,9 @@ public class PlayerChannelsCommand implements CommandExecutor {
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String[] args) {
         Player player = (Player) commandSender;
         PlayerChannelUser playerChannelUser = PlayerChannelUser.getPlayer(player.getUniqueId());
-        ChannelFile msgs = new ChannelFile(FileType.MESSAGES);
 
         if (plugin.isUsePermissionEnabled() && !player.hasPermission("playerchannels.use")) {
-            msgs.sendConfigMsg(player, "no-permission");
+            messages.sendConfigMsg(player, "no-permission");
             return true;
         }
         if (args.length > 0) {
@@ -68,14 +66,14 @@ public class PlayerChannelsCommand implements CommandExecutor {
             if (secondArg.equalsIgnoreCase(plugin.getConfig().getString("help"))) {
                 // Help command
                   ChannelUtils.sendMsgFromConfig(player, "help-msg");
-                sendClickableCommand(player, "/channels", "help-msg-1", msgs);
-                sendClickableCommand(player, "/channels <channel-name>", "help-msg-5", msgs);
-                sendClickableCommand(player, "/channels list", "help-msg-8", msgs);
-                sendClickableCommand(player, "/channels create", "help-msg-2", msgs);
-                sendClickableCommand(player, "/channels invite", "help-msg-6", msgs);
-                sendClickableCommand(player, "/channels join", "help-msg-3", msgs);
-                sendClickableCommand(player, "/channels leave", "help-msg-7", msgs);
-                sendClickableCommand(player, "/channels listen <add/remove/off> <name>", "help-msg-4", msgs);
+                sendClickableCommand(player, "/channels", "help-msg-1");
+                sendClickableCommand(player, "/channels <channel-name>", "help-msg-5");
+                sendClickableCommand(player, "/channels list", "help-msg-8");
+                sendClickableCommand(player, "/channels create", "help-msg-2");
+                sendClickableCommand(player, "/channels invite", "help-msg-6");
+                sendClickableCommand(player, "/channels join", "help-msg-3");
+                sendClickableCommand(player, "/channels leave", "help-msg-7");
+                sendClickableCommand(player, "/channels listen <add/remove/off> <name>", "help-msg-4");
 
 
                 return true;
@@ -300,12 +298,12 @@ focus-channel-list: "&a-&e $chatroom$"
    }
 
 
-    private void sendClickableCommand(Player player, String command, String messageConfigPath, ChannelFile msgs) {
+    private void sendClickableCommand(Player player, String command, String messageConfigPath) {
         String message = plugin.getConfig().getString(messageConfigPath);
         if (message != null) {
             TextComponent messageComponent = new TextComponent(ChatColor.translateAlternateColorCodes('&', message));
             messageComponent.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, command));
-            messageComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(msgs.getString("click-to-copy")).create()));
+            messageComponent.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(messages.getString("click-to-copy")).create()));
             player.spigot().sendMessage(messageComponent);
         } else {
             player.sendMessage(ChatColor.RED + "There was an error loading the message for: " + messageConfigPath);

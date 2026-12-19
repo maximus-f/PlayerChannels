@@ -6,7 +6,6 @@ import me.perotin.playerchannels.events.chat_events.StatusInputEvent;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.objects.inventory.static_inventories.PlayerProfileMenu;
 import me.perotin.playerchannels.objects.inventory.static_inventories.SelectChatroomToInviteMenu;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.storage.files.ChannelFile;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.entity.Player;
@@ -37,7 +36,7 @@ public class PlayerProfileAction {
                 clicker.closeInventory();
                 clicker.updateInventory();
                 // send message
-                ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+                ChannelFile messages = PlayerChannels.getInstance().getMessages();
                 clicker.sendMessage(messages.getString("player-set-status")
                         .replace("$cancel$", messages.getString("cancel")));
 

@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.PreChatroom;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.Bukkit;
@@ -32,7 +31,7 @@ public class CreateChatroomInputEvent {
     }
 
     public void processInput(Player chatter, String input) {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
+        ChannelFile messages = plugin.getMessages();
 
         if (inCreation.containsKey(chatter.getUniqueId())) {
             PreChatroom preChatroom = inCreation.get(chatter.getUniqueId());

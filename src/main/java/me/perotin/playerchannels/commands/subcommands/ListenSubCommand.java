@@ -4,7 +4,6 @@ import me.perotin.playerchannels.PlayerChannels;
 import me.perotin.playerchannels.objects.Chatroom;
 import me.perotin.playerchannels.objects.PlayerChannelUser;
 import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
@@ -32,8 +31,8 @@ public class ListenSubCommand extends SubCommand {
      */
     @Override
     public void onCommand(Player player, PlayerChannelUser user, String[] args) {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
         PlayerChannels plugin = PlayerChannels.getInstance();
+        ChannelFile messages = plugin.getMessages();
 
         // Display help message if no arguments or invalid format
         if (args.length <= 1) {
