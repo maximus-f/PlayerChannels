@@ -1,8 +1,6 @@
 package me.perotin.playerchannels.commands;
 
 import me.perotin.playerchannels.PlayerChannels;
-import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -50,11 +48,11 @@ public class AdminCommand implements CommandExecutor {
                 break;
 
             case "reload":
-                player.sendMessage(ChatColor.GREEN + "Reloading the plugin...");
-                PlayerChannels.getInstance().reloadConfig();
-                new ChannelFile(FileType.MESSAGES).reloadFile();
-                new ChannelFile(FileType.MENUS).reloadFile();
-
+                if (PlayerChannels.getInstance().reloadSettings()) {
+                    player.sendMessage(ChatColor.GREEN + "Config files have been reloaded.");
+                } else {
+                    player.sendMessage(ChatColor.RED + "Reload incomplete. Check the server log.");
+                }
                 break;
 
             case "stop":

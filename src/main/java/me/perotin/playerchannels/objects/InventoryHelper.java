@@ -110,7 +110,7 @@ public class InventoryHelper {
      */
     private StaticPane createNavigationBar() {
         StaticPane navBar = new StaticPane(9, 1);
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         Pair<ItemStack, Integer> createChatroom = getItemFrom(Material.ANVIL, "nav-bar.create-chatroom", null);
 
         navBar.addItem(new GuiItem(createChatroom.getFirst(), CreateChatroomAction.createChatroomConsumer()), (int) createChatroom.getSecond(), 0);
@@ -144,7 +144,7 @@ public class InventoryHelper {
      * Sets the creation menu items
      */
     private void setCreationMenu(PreChatroom chatroom) {
-        ChannelFile menus = new ChannelFile(FileType.MENUS);
+        ChannelFile menus = PlayerChannels.getInstance().getMenus();
         ChannelFile messages = new ChannelFile(FileType.MESSAGES);
 
 
@@ -241,7 +241,7 @@ public class InventoryHelper {
      * Gets the GUI for any designed PreChatroom object
      */
     public ChestGui getCreationMenu(PreChatroom chatroom) {
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         ChestGui gui = new ChestGui( 6, file.getString("creation-menu.display-name"));
         setSideDecorationSlots(gui);
         gui = setCreationMenu(gui, chatroom);
@@ -281,7 +281,7 @@ public class InventoryHelper {
      */
     public StaticPane setPagingNavBar(ChestGui inventory) {
 
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         List<Integer> decoSlots = getAsInts(file.getConfiguration().getStringList("paging-nav-bar.deco-item.slots"));
         int nextSlot = file.getConfiguration().getInt("paging-nav-bar.next-item.slot");
         int backSlot = file.getConfiguration().getInt("paging-nav-bar.back-item.slot");
@@ -311,7 +311,7 @@ public class InventoryHelper {
      * @return itemstack with integer slot
      */
     public Pair<ItemStack, Integer> getItemFrom(Material material, String path, OfflinePlayer owner) {
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         ItemStackUtils builder = new ItemStackUtils(material, owner);
         builder.setName(file.getString(path + ".display"));
         if (file.getConfiguration().isSet(path + ".lore")) {
@@ -347,7 +347,7 @@ public class InventoryHelper {
      * @return blank decoration item used to fill white-space
      */
     public static GuiItem DECO_ITEM() {
-        ChannelFile items = new ChannelFile(FileType.MENUS);
+        ChannelFile items = PlayerChannels.getInstance().getMenus();
         ItemStackUtils item = new ItemStackUtils(Material.getMaterial(items.getString("global-items.deco-item.material")));
         String displayName = items.getString("global-items.deco-item.display");
 
@@ -367,7 +367,7 @@ public class InventoryHelper {
      * @return item used to navigate backwards in a menu
      */
     public static GuiItem BACK_ITEM() {
-        ChannelFile items = new ChannelFile(FileType.MENUS);
+        ChannelFile items = PlayerChannels.getInstance().getMenus();
         ItemStackUtils item = new ItemStackUtils(Material.getMaterial(items.getString("global-items.back-item.material")));
         item.setName(items.getString("global-items.back-item.display"));
 
@@ -380,7 +380,7 @@ public class InventoryHelper {
      * @return item used to navigate forwards in a menu
      */
     public static ItemStack NEXT_ITEM() {
-        ChannelFile items = new ChannelFile(FileType.MENUS);
+        ChannelFile items = PlayerChannels.getInstance().getMenus();
         ItemStackUtils item = new ItemStackUtils(Material.getMaterial(items.getString("global-items.next-item.material")));
         item.setName(items.getString("global-items.next-item.display"));
         return item.build();
@@ -393,7 +393,7 @@ public class InventoryHelper {
      * @return item generated from yml
      */
     public static Pair<ItemStack, Integer> getItem(String path, OfflinePlayer owner) {
-        ChannelFile file = new ChannelFile(FileType.MENUS);
+        ChannelFile file = PlayerChannels.getInstance().getMenus();
         ItemStackUtils builder = new ItemStackUtils(Material.valueOf(file.getString(path+".material")), owner);
         builder.setName(file.getString(path + ".display"));
         if (file.getConfiguration().isSet(path + ".lore")) {

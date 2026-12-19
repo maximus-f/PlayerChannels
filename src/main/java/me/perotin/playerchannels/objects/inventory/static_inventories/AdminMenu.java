@@ -9,8 +9,6 @@ import me.perotin.playerchannels.objects.InventoryHelper;
 import me.perotin.playerchannels.objects.inventory.paging_objects.AdminDeleteChatroomPager;
 import me.perotin.playerchannels.objects.inventory.paging_objects.AdminSpyChatroomPager;
 import me.perotin.playerchannels.storage.Pair;
-import me.perotin.playerchannels.storage.files.ChannelFile;
-import me.perotin.playerchannels.storage.files.FileType;
 import me.perotin.playerchannels.utils.ChannelUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -44,7 +42,6 @@ public class AdminMenu extends StaticMenu {
     }
 
     private void setAdminTools() {
-        ChannelFile messages = new ChannelFile(FileType.MESSAGES);
 //        Pair<ItemStack, Integer> stopPlugin = InventoryHelper.getItem("admin-menu.stop-plugin", null);
         Pair<ItemStack, Integer> deleteChat = InventoryHelper.getItem("admin-menu.delete-chatroom", null);
         Pair<ItemStack, Integer> spyChatroom = InventoryHelper.getItem("admin-menu.spy-chatroom", null);
@@ -113,16 +110,10 @@ public class AdminMenu extends StaticMenu {
     private Consumer<InventoryClickEvent> reloadYaml() {
         return event -> {
             event.setCancelled(true);
-            // Assuming you have a reloadConfig method implemented
-            PlayerChannels.getInstance().reloadConfig("chatrooms.yml");
-            PlayerChannels.getInstance().reloadConfig("config.yml");
-            PlayerChannels.getInstance().reloadConfig("menus.yml");
-            PlayerChannels.getInstance().reloadConfig("messages.yml");
-            PlayerChannels.getInstance().reloadConfig("players.yml");
-
-            // Provide feedback to the player that the files have been reloaded.
             Player player = (Player) event.getWhoClicked();
-            ChannelUtils.sendMenuMessage("Config files have been reloaded", player, null);
+            boolean reloaded = PlayerChannels.getInstance().reloadSettings();
+            String feedback = reloaded ? "Config files have been reloaded." : "Reload incomplete. Check the server log.";
+            ChannelUtils.sendMenuMessage(feedback, player, null);
         };
     }
 

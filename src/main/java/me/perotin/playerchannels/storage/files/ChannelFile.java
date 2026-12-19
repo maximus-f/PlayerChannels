@@ -1,10 +1,10 @@
 package me.perotin.playerchannels.storage.files;
 
-import com.google.common.base.Charsets;
 import me.perotin.playerchannels.PlayerChannels;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -163,17 +163,11 @@ public class ChannelFile {
         }
     }
 
-    public void reloadFile(){
-
-        configuration = YamlConfiguration.loadConfiguration(file);
-
-        String name = type.name().toLowerCase();
-        final InputStream defConfigStream = PlayerChannels.getInstance().getResource(".yml");
-        if (defConfigStream == null) {
-            return;
-        }
-
-        configuration.setDefaults(YamlConfiguration.loadConfiguration(new InputStreamReader(defConfigStream, Charsets.UTF_8)));
+    /** Keep existing readers on the last good configuration if parsing fails. */
+    public void reloadFile() throws IOException, InvalidConfigurationException {
+        YamlConfiguration updated = new YamlConfiguration();
+        updated.load(file);
+        configuration = updated;
     }
 
     public File getFile(){

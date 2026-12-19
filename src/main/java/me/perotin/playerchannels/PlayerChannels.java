@@ -23,13 +23,11 @@ import me.perotin.playerchannels.utils.UpdateChecker;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 import org.bukkit.scheduler.BukkitScheduler;
 
-import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.sql.SQLException;
@@ -64,6 +62,7 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
 
     public static String QUICK_CHAT_PREFIX;
     private InventoryHelper helper;
+    private ChannelFile menus;
 
     private Set<UUID> disableGlobalChat;
 
@@ -87,6 +86,7 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
         instance = this;
         saveDefaultConfig();
         ChannelFile.loadFiles();
+        menus = new ChannelFile(FileType.MENUS);
         ToastAPI.initialize(this);
 
         this.chatrooms = new ArrayList<>();
@@ -233,6 +233,10 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
     }
 
 
+    public ChannelFile getMenus() {
+        return menus;
+    }
+
     /**
      * @return helper for inventory actions
      */
@@ -373,23 +377,19 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
     }
 
 
-    // Reload yaml file
-    public void reloadConfig(String fileName) {
-        File configFile = new File(getDataFolder(), fileName);
-        if (configFile.exists()) {
-            FileConfiguration config = getConfig();
-            try {
-                config.load(configFile);
-                getLogger().info(fileName + " has been reloaded!");
-            } catch (IOException | InvalidConfigurationException e) {
-                getLogger().severe("Could not reload " + fileName + ": " + e.getMessage());
-            }
-        } else {
-            getLogger().severe(fileName + " does not exist and cannot be reloaded!");
+    public boolean reloadSettings() {
+        reloadConfig();
+        try {
+            menus.reloadFile();
+        } catch (IOException | InvalidConfigurationException e) {
+            getLogger().severe("Keeping the previous menus.yml. " + e.getMessage());
+            return false;
         }
+
+        // The helper builds its side decorations when it is created.
+        helper = new InventoryHelper();
+        return true;
     }
-
-
 
     // Set up MySQL configuration if Bungeecord is true and test connection
     private void setupMySQL() {
