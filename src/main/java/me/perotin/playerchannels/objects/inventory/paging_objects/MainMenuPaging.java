@@ -63,7 +63,7 @@ public class MainMenuPaging extends PagingMenu {
             ItemStack channel;
             if (getViewer().hasPermission("playerchannels.admin")) {
                 // is an admin viewing, so just go through and replace all hidden
-                String hidden = plugin.getHiddenChatrooms().contains(c) ? messages.getString("list-message-4") : "";
+                String hidden = c.isHidden() ? messages.getString("list-message-4") : "";
                  channel = ChannelUtils.replacePlaceHolderInDisplayName(c.getItem(), "$hidden$", hidden);
                 toDisplay.add(channel);
 
