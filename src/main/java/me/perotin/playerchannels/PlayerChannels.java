@@ -350,7 +350,7 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
         ChannelFile chatroomsFile = new ChannelFile(FileType.CHATROOM);
         for (String key : chatroomsFile.getConfiguration().getKeys(false)) {
             // These should be the names
-            Chatroom toLoad = Chatroom.loadChatroom(key);
+            Chatroom toLoad = Chatroom.loadChatroom(key, chatroomsFile);
             getLogger().info("Loaded " + toLoad.getName() + "!");
             chatrooms.add(toLoad);
         }

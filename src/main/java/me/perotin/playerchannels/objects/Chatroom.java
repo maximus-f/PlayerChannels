@@ -706,8 +706,7 @@ public class Chatroom {
      * @return chatroom object
      *
      */
-    public static Chatroom loadChatroom(String name){
-        ChannelFile chatrooms = new ChannelFile(FileType.CHATROOM);
+    public static Chatroom loadChatroom(String name, ChannelFile chatrooms){
         if(chatrooms.getConfiguration().contains(name)) {
             String description = chatrooms.getString(name + ".description");
             UUID owner = UUID.fromString(chatrooms.getString(name + ".owner"));
