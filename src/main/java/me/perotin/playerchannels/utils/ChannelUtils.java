@@ -80,7 +80,7 @@ public class ChannelUtils {
         }
         // not found in loaded chatrooms
         // check files
-        Chatroom chat = Chatroom.loadChatroom(name);
+        Chatroom chat = Chatroom.loadChatroom(name, new ChannelFile(FileType.CHATROOM));
         return chat; // may be null
     }
 
