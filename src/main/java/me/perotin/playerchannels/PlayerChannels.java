@@ -136,19 +136,19 @@ public class PlayerChannels extends JavaPlugin implements PluginMessageListener 
     // Clean up collections
     @Override
     public void onDisable(){
-
         clearChannelCache(); // clear other servers change cache with reflection
 
-
         // Save each non-global channel to file
-        chatrooms.stream().filter(c -> c.isSaved() && !c.isGlobal()).forEach(Chatroom::saveToFile);
-
-
+        ChannelFile chatroomFile = new ChannelFile(FileType.CHATROOM);
+        chatrooms.stream().filter(c -> c.isSaved() && !c.isGlobal()).forEach(chatroom -> chatroom.saveToFile(chatroomFile));
+        chatroomFile.save();
 
         // Save each player to file
+        ChannelFile playerFile = new ChannelFile(FileType.PLAYERS);
         for (PlayerChannelUser playerChannelUser : players) {
-            playerChannelUser.savePlayer();
+            playerChannelUser.savePlayer(playerFile);
         }
+        playerFile.save();
         
         this.players.clear();
         this.chatrooms.clear();

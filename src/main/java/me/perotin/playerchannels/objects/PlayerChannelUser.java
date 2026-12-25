@@ -221,8 +221,7 @@ public class PlayerChannelUser {
     /**
      * Saves data to player file
      */
-    public void savePlayer(){
-        ChannelFile playerFile = new ChannelFile(FileType.PLAYERS);
+    public void savePlayer(ChannelFile playerFile){
         playerFile.set(uuid.toString()+".name", name);
         playerFile.set(uuid+".status", status);
 
@@ -232,8 +231,6 @@ public class PlayerChannelUser {
             playerFile.set(uuid + ".chatrooms", new ArrayList<>());
 
         }
-        playerFile.save();
-
     }
 
     /**
