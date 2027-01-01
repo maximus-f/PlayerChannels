@@ -691,12 +691,13 @@ public class Chatroom {
         return this.name.equals(toCheck.getName());
     }
 
-    /**
-     * @param name of chatroom to load
-     * @return chatroom object
-     *
-     */
-    public static Chatroom loadChatroom(String name, ChannelFile chatrooms){
+    /** Load one room from disk, returning null if the name is absent. */
+    public static Chatroom loadChatroom(String name) {
+        return loadChatroom(name, new ChannelFile(CHATROOM));
+    }
+
+    /** Read one room from the configuration shared by the startup loop. */
+    public static Chatroom loadChatroom(String name, ChannelFile chatrooms) {
         if(chatrooms.getConfiguration().contains(name)) {
             String description = chatrooms.getString(name + ".description");
             UUID owner = UUID.fromString(chatrooms.getString(name + ".owner"));

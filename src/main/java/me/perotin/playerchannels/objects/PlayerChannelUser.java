@@ -218,26 +218,20 @@ public class PlayerChannelUser {
         PlayerChannels.getInstance().refreshChatRouting(this);
     }
 
-    /**
-     * Saves data to player file
-     */
-    public void savePlayer(ChannelFile playerFile){
-        playerFile.set(uuid.toString()+".name", name);
-        playerFile.set(uuid+".status", status);
-
-        if(!getSavedChatrooms().isEmpty()) {
-            playerFile.set(uuid + ".chatrooms", getSavedChatrooms().stream().map(Chatroom::getName).collect(Collectors.toList()));
-        } else {
-            playerFile.set(uuid + ".chatrooms", new ArrayList<>());
-
-        }
+    /** Save this player immediately, preserving other players' records. */
+    public void savePlayer() {
+        ChannelFile.update(FileType.PLAYERS, this::savePlayer);
     }
 
-    /**
-     * @return only persistent channels
-     */
-    private List<Chatroom> getSavedChatrooms() {
-        return getChatrooms().stream().filter(Chatroom::isSaved).collect(Collectors.toList());
+    /** Update this player's section. The caller saves the shared file. */
+    public void savePlayer(ChannelFile playerFile) {
+        playerFile.set(uuid + ".name", name);
+        playerFile.set(uuid + ".status", status);
+        List<String> savedRoomNames = getChatrooms().stream()
+                .filter(Chatroom::isSaved)
+                .map(Chatroom::getName)
+                .collect(Collectors.toList());
+        playerFile.set(uuid + ".chatrooms", savedRoomNames);
     }
 
     /**

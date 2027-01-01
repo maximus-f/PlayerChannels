@@ -42,6 +42,32 @@ public class LocalDataSaveTest {
     }
 
     @Test
+    public void standaloneSaveClearsMembershipsAfterLeavingLastSavedRoom() throws IOException {
+        Path players = seed("players.yml", "offline:\n  name: Casey\n");
+        when(plugin.getDataFolder()).thenReturn(folder.getRoot());
+        Chatroom saved = mock(Chatroom.class);
+        when(saved.isSaved()).thenReturn(true);
+        when(saved.getName()).thenReturn("Garden");
+        UUID id = UUID.randomUUID();
+        PlayerChannelUser player = new PlayerChannelUser(id, "Alice");
+        player.getChatrooms().add(saved);
+        player.getChatrooms().add(mock(Chatroom.class));
+
+        try (MockedStatic<PlayerChannels> plugins = mockStatic(PlayerChannels.class)) {
+            plugins.when(PlayerChannels::getInstance).thenReturn(plugin);
+            player.savePlayer();
+            YamlConfiguration first = YamlConfiguration.loadConfiguration(players.toFile());
+            assertEquals(Collections.singletonList("Garden"), first.getList(id + ".chatrooms"));
+
+            player.getChatrooms().remove(saved);
+            player.savePlayer();
+            YamlConfiguration second = YamlConfiguration.loadConfiguration(players.toFile());
+            assertEquals(Collections.emptyList(), second.getList(id + ".chatrooms"));
+            assertEquals("Casey", second.getString("offline.name"));
+        }
+    }
+
+    @Test
     public void skipsEmptyBatchesIncludingGlobalAndTemporaryRooms() {
         Chatroom global = mock(Chatroom.class);
         when(global.isSaved()).thenReturn(true);
