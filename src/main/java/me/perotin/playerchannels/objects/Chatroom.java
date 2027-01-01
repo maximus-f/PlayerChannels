@@ -648,42 +648,13 @@ public class Chatroom {
         return role;
     }
 
-    /**
-     * @deprecated
-     * @apiNote Used to save a chatroom to chatrooms.yml
-     */
+    /** @deprecated For bulk saves, use {@link #saveToFile(ChannelFile)} with a shared file. */
+    @Deprecated
     public void saveToFile() {
-        ChannelFile chatrooms = new ChannelFile(FileType.CHATROOM);
-        HashMap<String, Integer> mappedToInt = new HashMap<>();
-        for (UUID uuid : getMemberMap().keySet()) {
-            mappedToInt.put(uuid.toString(), getMemberMap().get(uuid).getValue());
-        }
-
-        HashMap<String, String> stringNickNames = new HashMap<>();
-        for (UUID uuid : nickNames.keySet()) {
-            stringNickNames.put(uuid.toString(), nickNames.get(uuid));
-        }
-
-        List<String> stringBannedMembers = bannedMembers.stream().map(UUID::toString).collect(Collectors.toList());
-        List<String> stringMutedMembers = mutedMembers.stream().map(UUID::toString).collect(Collectors.toList());
-
-        chatrooms.set(name+".status", isPublic);
-        chatrooms.set(name+".saved", isSaved);
-        chatrooms.set(name+".isServerOwned", isServerOwned);
-        chatrooms.set(name+".nicknamesEnabled", nicknamesEnabled);
-        chatrooms.set(name+".owner", getOwner().toString());
-        chatrooms.set(name+".description", description);
-        chatrooms.set(name+".nicknames", stringNickNames);
-        chatrooms.set(name+".banned", stringBannedMembers);
-        chatrooms.set(name+".muted", stringMutedMembers);
-        chatrooms.getConfiguration().createSection(name+".members", mappedToInt);
-        chatrooms.save();
+        ChannelFile.update(CHATROOM, this::saveToFile);
     }
-    /**
-     * Save chatroom to file in one open file  request
-     * Used to save chatroom to chatrooms.yml
-     * @param chatrooms
-     */
+
+    /** Update this room’s section. The caller saves the file after all rooms are ready. */
     public void saveToFile(ChannelFile chatrooms) {
         HashMap<String, Integer> mappedToInt = new HashMap<>();
         for (UUID uuid : getMemberMap().keySet()) {

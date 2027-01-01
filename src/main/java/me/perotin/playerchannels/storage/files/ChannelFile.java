@@ -11,37 +11,54 @@ import org.bukkit.entity.Player;
 
 import java.io.*;
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.logging.Level;
 
 /* Created by Perotin on 8/14/19 */
 public class ChannelFile {
 
     private final FileType type;
-    private File file;
+    private final File file;
     private FileConfiguration configuration;
 
-    public ChannelFile(FileType type){
+    public ChannelFile(FileType type) {
+        this(type, resolveFile(type));
+        configuration = YamlConfiguration.loadConfiguration(file);
+    }
+
+    private ChannelFile(FileType type, File file) {
         this.type = type;
-        switch(type){
+        this.file = file;
+    }
+
+    private static File resolveFile(FileType type) {
+        File folder = PlayerChannels.getInstance().getDataFolder();
+        switch (type) {
             case PLAYERS:
-                file = new File(PlayerChannels.getInstance().getDataFolder(), "players.yml");
-                configuration = YamlConfiguration.loadConfiguration(file);
-                break;
+                return new File(folder, "players.yml");
             case CHATROOM:
-                file = new File(PlayerChannels.getInstance().getDataFolder(), "chatrooms.yml");
-                configuration = YamlConfiguration.loadConfiguration(file);
-                break;
-
+                return new File(folder, "chatrooms.yml");
             case MESSAGES:
-                file = new File(PlayerChannels.getInstance().getDataFolder(), "messages.yml");
-                configuration = YamlConfiguration.loadConfiguration(file);
-                break;
+                return new File(folder, "messages.yml");
             case MENUS:
-                file = new File(PlayerChannels.getInstance().getDataFolder(), "menus.yml");
-                configuration = YamlConfiguration.loadConfiguration(file);
-                break;
-
+                return new File(folder, "menus.yml");
+            default:
+                throw new IllegalArgumentException("Unknown file type: " + type);
         }
     }
+
+    /** Load strictly so a failed read can never become an empty starting point for a save. */
+    public static void update(FileType type, Consumer<ChannelFile> changes) {
+        ChannelFile data = new ChannelFile(type, resolveFile(type));
+        try {
+            data.reloadFile();
+            changes.accept(data);
+            data.configuration.save(data.file);
+        } catch (IOException | InvalidConfigurationException ex) {
+            PlayerChannels.getInstance().getLogger().log(Level.SEVERE, "Failed to update " + data.file, ex);
+        }
+    }
+
     public void save() {
         try {
             configuration.save(file);
